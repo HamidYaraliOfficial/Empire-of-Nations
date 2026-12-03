@@ -1,0 +1,79 @@
+=====================================================================
+متن‌های استوری کافه‌بازار — امپراتوری ملت‌ها / Empire of Nations
+(همهٔ متن‌ها فقط امکانات واقعاً موجود در نسخهٔ ۱٫۰٫۰ را ادعا می‌کنند)
+=====================================================================
+
+----- نام فارسی برنامه -----
+امپراتوری ملت‌ها
+(اگر پنل بازار نویسهٔ نیم‌فاصله را نپذیرفت: امپراتوری ملتها)
+
+----- نام انگلیسی برنامه -----
+Empire of Nations
+(بدون قیمت، امتیاز، ایموجی، نماد و علامت دونقطه)
+
+----- توضیحات کوتاه فارسی (۷۰ نویسه) -----
+استراتژی نوبتی آفلاین جهانی: بساز، بجنگ، معامله کن و جهان را فرمان بده
+
+----- توضیحات کوتاه انگلیسی (۶۴ نویسه) -----
+Offline turn-based world strategy: build, fight, trade and rule.
+
+(حد دقیق طول توضیح کوتاه در بازار را نمی‌دانم؛ هر دو متن حدود ۷۰ نویسه یا کوتاه‌ترند. اگر پنل خطا داد، از «بساز، بجنگ، معامله کن» کوتاه‌تر کنید.)
+
+----- توضیحات کامل فارسی -----
+امپراتوری ملت‌ها یک بازی استراتژی نوبتی در مقیاس جهانی است که کاملاً آفلاین اجرا می‌شود. یک کشور را انتخاب کنید، اقتصاد را بچرخانید، ارتش بسازید، پیمان ببندید و مسیر تاریخ این جهان را خودتان بنویسید.
+
+امکانات بازی:
+- نقشهٔ تعاملی جهان با ۱۸۰ کشور و حدود ۸۴۰ استان؛ بزرگ‌نمایی با دو انگشت، حرکت نرم نقشه و زوم با لمس دوبار
+- ۱۲ لایهٔ نقشه: سیاسی، زمین، جمعیت، اقتصاد، نظامی، روابط دیپلماتیک، منابع، زیرساخت، ثبات، تدارکات، تجارت و فناوری
+- اقتصاد ماهانه: مالیات، تجارت جهانی با ۱۱ منبع طبیعی و قیمت پویا، تعرفه، تحریم، بودجهٔ دولت و ۸ سیاست اقتصادی
+- ۱۶ نوع ساختمان برای ساخت در استان‌ها و درخت فناوری با ۱۰ شاخه و ۵۰ فناوری
+- ارتش: پیاده‌نظام، توپخانه، زرهی، هوایی و ناوگان؛ جذب نیرو، حرکت با مسیریابی، نبرد با اثر زمین، دژ، روحیه و تدارکات، محاصره و اشغال استان
+- دیپلماسی: روابط، اتحاد نظامی، عدم تجاوز، قرارداد تجاری، عبور نیروها، کمک مالی، تحریم، اعلان جنگ، فراخوان متحدان و ساخت اتحادیه
+- پایان جنگ: صلح بدون شرط، الحاق، دست‌نشانده‌سازی و غرامت
+- هوش مصنوعی برای همهٔ کشورها با ۸ شخصیت مختلف و ۴ سطح دشواری
+- رویدادهای تصادفی با انتخاب‌های مختلف، شورش و جدایی‌طلبی، دستاوردها، شرط‌های پیروزی، آمار و نمودار
+- سه سناریو (جهان مدرن، جهان تکه‌تکه، قدرت‌های برابر) و ویرایشگر سادهٔ سناریو
+- حالت‌های تک‌نفره، جعبه‌شن، تسخیر جهان، چالش و چندنفره روی یک دستگاه تا ۴ بازیکن
+- ذخیره و بارگذاری با چند اسلات، ذخیرهٔ سریع و خودکار
+- فارسی با پشتیبانی کامل راست‌به‌چپ و انگلیسی؛ سه سطح کیفیت گرافیک (کم، زیاد، فوق‌العاده)
+
+بدون اینترنت، بدون تبلیغ، بدون خرید درون‌برنامه‌ای و بدون هیچ مجوز. نیازمند اندروید ۷٫۰ یا بالاتر.
+توجه: استان‌ها، پستی‌وبلندی و آمار کشورها تقریبی‌اند و برای تعادل بازی تنظیم شده‌اند، نه داده‌های رسمی.
+
+----- English full description -----
+Empire of Nations is a world-scale turn-based strategy game that runs fully offline. Pick a country, run its economy, raise armies, sign treaties and write the history of this world yourself.
+
+Features:
+- Interactive world map with 180 countries and about 840 provinces; pinch zoom, smooth panning and double-tap zoom
+- 12 map layers: political, terrain, population, economy, military, diplomatic relations, resources, infrastructure, stability, supply, trade and technology
+- Monthly economy: taxes, world trade with 11 resources and dynamic prices, tariffs, embargoes, government budget and 8 economic policies
+- 16 building types to construct in provinces and a technology tree with 10 branches and 50 technologies
+- Armies: infantry, artillery, armor, air wings and fleets; recruitment, pathfinding movement, battles affected by terrain, forts, morale and supply, sieges and province occupation
+- Diplomacy: relations, military alliances, non-aggression pacts, trade agreements, military access, aid, embargoes, declarations of war, calls to arms and unions
+- Peace deals: white peace, annexation, vassalage and reparations
+- AI for every country with 8 personalities and 4 difficulty levels
+- Random events with choices, rebellions and separatism, achievements, victory conditions, statistics and charts
+- Three scenarios (Modern World, Fractured World, Equal Powers) and a simple scenario editor
+- Single player, sandbox, world conquest, challenge and hotseat multiplayer for up to 4 players on one device
+- Multiple save slots, quick save and autosave
+- Persian with full right-to-left support, and English; three graphics quality levels (Low, High, Ultra)
+
+No internet needed, no ads, no in-app purchases and no permissions. Requires Android 7.0 or newer.
+Note: provinces, terrain and country statistics are approximations tuned for gameplay, not official data.
+
+----- یادداشت برای بررسی‌کنندهٔ بازار (Reviewer notes) -----
+- نام بسته: com.hamidyarali.empireofnations
+- نسخه: 1.0.0 ، versionCode: 10000 ، minSdk 24 (اندروید ۷٫۰) ، targetSdk 34
+- امضا: کلید ریلیز اختصاصی همین برنامه (JKS، RSA 4096، مالک: CN=Hamid Yarali, OU=Empire of Nations, O=Hamid Yarali). گواهی دیباگ نیست. امضای v1+v2+v3.
+  اثر انگشت SHA-256 گواهی: 76:E6:4E:2C:3E:C0:06:33:D0:05:0A:C7:A7:C6:51:E4:8F:9B:34:76:01:F3:51:7A:F2:DD:8C:F0:A9:F0:BC:EA
+- بدون هیچ permission ؛ debuggable=false ؛ allowBackup=false ؛ بدون HTTP/HTTPS به بیرون (محتوا از assets داخل APK)
+- بدون جمع‌آوری داده، بدون تحلیل‌گر و تبلیغ؛ پیشرفت بازی فقط در حافظهٔ محلی دستگاه ذخیره می‌شود
+- محتوای اورجینال: کد و رابط اختصاصی؛ هندسهٔ کشورها از Natural Earth (مالکیت عمومی)؛ فونت وزیرمتن (SIL OFL)؛ پرچم‌ها به‌صورت رویه‌ای ساخته می‌شوند (پرچم رسمی نیستند)؛ صداها روی دستگاه تولید می‌شوند (بدون فایل صوتی)
+- راهنمای تست سریع: باز کردن برنامه ← «بازی جدید» ← «انتخاب کشور» ← «بازی با این کشور» ← «پایان نوبت» چند بار ← منو (سه خط بالا) ← دیپلماسی/نظامی/فناوری
+- موضوع بازی: استراتژی نوبتی با جنگ انتزاعی (بدون خشونت گرافیکی، بدون خون)
+
+----- یادآوری قوانین بازار -----
+- انتشار حداکثر ۳ روز کاری پس از هر ارسال (پنجشنبه و جمعه کاری نیست). پیام‌ها به ایمیل ثبت‌نام توسعه‌دهنده می‌آید.
+- رده‌بندی سنی را خودتان در پنل انتخاب می‌کنید (محتوا: جنگ انتزاعی روی نقشه، بدون صحنهٔ خشن).
+- تصاویر استوری: پوشهٔ Screenshots (۱۶۰۰×۹۰۰) — نسخهٔ فارسی و انگلیسی. این تصاویر از خود بازی در شبیه‌ساز Chromium با اندازهٔ صفحهٔ گوشی گرفته شده‌اند و عکس از گوشی واقعی نیستند.
+- آیکون: Logo/app-icon-512.png (۵۱۲×۵۱۲)
