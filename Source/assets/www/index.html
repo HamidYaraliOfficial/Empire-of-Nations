@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'">
+<meta name="theme-color" content="#0b1730">
+<title>Empire of Nations</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="boot"><div class="bw"><div class="bl"></div><div id="bt">Loading…</div><pre id="bd"></pre></div></div>
+<div id="app">
+  <div id="map"><canvas id="cv"></canvas></div>
+  <div id="hud" hidden></div>
+  <div id="scr"></div>
+  <div id="edbar" hidden></div>
+  <div id="mod" hidden><div class="box"><div class="mh"><b id="mtitle"></b><button class="b xs" data-a="close">✕</button></div><div id="mbody"></div></div></div>
+  <div id="ev" hidden></div>
+  <div id="pass" hidden></div>
+  <div id="busy" hidden><div class="spin"></div></div>
+  <div id="toasts"></div>
+</div>
+<script src="js/boot.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

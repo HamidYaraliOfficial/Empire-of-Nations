@@ -1,0 +1,6 @@
+// NOTE: written for Android Studio / GitHub Actions. It was NOT executed in the environment where this project was created
+// (Google/Maven were not reachable there). The offline build (scripts/build-apk.mjs) is the path that was actually run.
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+rootProject.name = "EmpireOfNations"
+include ':app'

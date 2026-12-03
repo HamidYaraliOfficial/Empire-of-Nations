@@ -1,0 +1,20 @@
+// Offline APK build (no Gradle/Maven): javac + dx + aapt + zipalign + apksigner. Needs JDK 11+ and Android build tools on PATH.
+import {execFileSync} from 'child_process'; import fs from 'fs'; import path from 'path'; import crypto from 'crypto';
+const sh = (c, a, o = {}) => execFileSync(c, a, {stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', ...o});
+const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8')); const [ma, mi, pa] = pkg.version.split('.').map(Number); const code = ma * 10000 + mi * 100 + pa;
+const ANDROID_JAR = process.env.ANDROID_JAR || '/usr/lib/android-sdk/platforms/android-23/android.jar'; const DX = process.env.DX || '/usr/lib/android-sdk/build-tools/debian/dx';
+const ksDir = path.resolve(process.env.KEYSTORE_DIR || '../Keystore'); const outDir = path.resolve(process.env.OUT_DIR || '../APK'); const tmp = '/tmp/eon-build'; fs.rmSync(tmp, {recursive: true, force: true}); fs.mkdirSync(tmp, {recursive: true}); fs.mkdirSync(outDir, {recursive: true});
+const props = Object.fromEntries(fs.readFileSync(path.join(ksDir, 'keystore.properties'), 'utf8').split('\n').filter(Boolean).map(l => { const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1)]; }));
+const M = 'android/app/src/main'; fs.cpSync('assets', path.join(tmp, 'assets'), {recursive: true});
+const mf = fs.readFileSync(`${M}/AndroidManifest.xml`, 'utf8').replace('<manifest ', '<manifest package="com.hamidyarali.empireofnations" '); fs.writeFileSync(path.join(tmp, 'AndroidManifest.xml'), mf);
+console.log('1/6 aapt'); sh('aapt', ['package', '-f', '-M', path.join(tmp, 'AndroidManifest.xml'), '-S', `${M}/res`, '-A', path.join(tmp, 'assets'), '-I', ANDROID_JAR, '--min-sdk-version', '24', '--target-sdk-version', '34', '--version-code', String(code), '--version-name', pkg.version, '-F', path.join(tmp, 'base.apk')]);
+console.log('2/6 javac'); fs.mkdirSync(path.join(tmp, 'classes')); sh('javac', ['--release', '8', '-Xlint:-options', '-cp', ANDROID_JAR, '-d', path.join(tmp, 'classes'), `${M}/java/com/hamidyarali/empireofnations/MainActivity.java`]);
+console.log('3/6 dex'); sh(DX, ['--dex', '--min-sdk-version=24', `--output=${path.join(tmp, 'classes.dex')}`, path.join(tmp, 'classes')]);
+console.log('4/6 add dex'); sh('aapt', ['add', 'base.apk', 'classes.dex'], {cwd: tmp});
+console.log('5/6 zipalign'); sh('zipalign', ['-f', '-p', '4', path.join(tmp, 'base.apk'), path.join(tmp, 'aligned.apk')]);
+const name = `empire-of-nations-${pkg.version}-release.apk`; const out = path.join(outDir, name);
+console.log('6/6 sign (v1+v2+v3)'); sh('apksigner', ['sign', '--ks', path.join(ksDir, props.storeFile), '--ks-key-alias', props.keyAlias, '--ks-pass', 'pass:' + props.storePassword, '--key-pass', 'pass:' + props.keyPassword, '--min-sdk-version', '21', '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--out', out, path.join(tmp, 'aligned.apk')]);
+const ver = sh('apksigner', ['verify', '--min-sdk-version', '21', '--verbose', '--print-certs', out]); fs.writeFileSync(path.join(outDir, 'CERTIFICATE.txt'), ver);
+if (/Android Debug/i.test(ver)) throw new Error('BUILD FAILED: debug certificate'); if (!/Verified using v2 scheme \(APK Signature Scheme v2\): true/.test(ver)) throw new Error('BUILD FAILED: v2 signature missing');
+const sha = crypto.createHash('sha256').update(fs.readFileSync(out)).digest('hex'); fs.writeFileSync(out + '.sha256', `${sha}  ${name}\n`);
+console.log(ver.split('\n').filter(l => /Verified|certificate DN|SHA-256 digest/.test(l)).join('\n')); console.log('APK', out, (fs.statSync(out).size / 1048576).toFixed(2), 'MB', 'versionCode', code);

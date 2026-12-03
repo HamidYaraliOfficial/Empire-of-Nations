@@ -1,0 +1,13 @@
+import {fnum, t, getLang} from './i18n.js';
+export const U = {sel: {p: null, a: null}, modal: null, mtab: {}, move: false, screen: 'boot', auto: false, setup: {scn: 'modern', diff: 'normal', mode: 'single', vic: 'dom', players: 1, picks: []}, cfg: {lang: 'fa', gfx: 'auto', scale: 1, theme: 'dark', music: .5, sfx: .7, labels: true, autosave: true}, busy: false, dip: {sel: null, q: '', f: 'near'}, bld: {p: null}, cs: {q: '', cont: 'all', sort: 'power', sel: null}, stat: {sort: 'gdp'}, editor: null, queue: [], layersOpen: false};
+export const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+export const N = (v, d = 0) => fnum(Number(v).toFixed(d));
+export const money = v => { const a = Math.abs(v); const sgn = v < 0 ? '-' : ''; let s; if (a >= 1000) s = (a / 1000).toFixed(2) + 'T'; else if (a >= 100) s = a.toFixed(0) + 'B'; else if (a >= 10) s = a.toFixed(1) + 'B'; else if (a >= 1) s = a.toFixed(2) + 'B'; else s = (a * 1000).toFixed(0) + 'M'; return fnum(sgn + '$' + s); };
+export const pop = m => fnum(m >= 1000 ? (m / 1000).toFixed(2) + 'B' : m >= 1 ? m.toFixed(1) + 'M' : (m * 1000).toFixed(0) + 'K');
+export const sold = u => { const s = u * 1000; return fnum(s >= 1e6 ? (s / 1e6).toFixed(2) + 'M' : s >= 1000 ? Math.round(s / 1000) + 'K' : Math.round(s)); };
+export const pct = v => fnum(Math.round(v * 100) + '%');
+export const bar = (v, col, max = 100) => `<div class="bar"><i style="width:${Math.max(0, Math.min(100, v / max * 100))}%;background:${col || 'var(--brass)'}"></i></div>`;
+export const sc = v => v > 66 ? '#4fbf6a' : v > 38 ? '#e0c35a' : '#d9503a';
+export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const FMON = ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'];
+export const dateStr = (y, m) => getLang() === 'fa' ? fnum(y) + ' ' + FMON[m - 1] : MONTHS[m - 1] + ' ' + y;

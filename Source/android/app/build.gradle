@@ -1,0 +1,46 @@
+plugins { id 'com.android.application' }
+
+// Release signing comes ONLY from keystore.properties (or env KEYSTORE_PROPERTIES). There is deliberately no fallback to the debug key.
+def props = new Properties()
+def pf = file(System.getenv('KEYSTORE_PROPERTIES') ?: "${rootDir}/../../Keystore/keystore.properties")
+if (pf.exists()) pf.withInputStream { props.load(it) }
+def pkg = new groovy.json.JsonSlurper().parse(file("${rootDir}/../package.json"))
+def (maj, min, pat) = pkg.version.tokenize('.').collect { it.toInteger() }
+
+android {
+    namespace 'com.hamidyarali.empireofnations'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.hamidyarali.empireofnations'
+        minSdk 24
+        targetSdk 34
+        versionCode maj * 10000 + min * 100 + pat
+        versionName pkg.version
+    }
+    signingConfigs {
+        release {
+            if (props.getProperty('storeFile')) {
+                storeFile file(new File(pf.parentFile, props.getProperty('storeFile')))
+                storePassword props.getProperty('storePassword')
+                keyAlias props.getProperty('keyAlias')
+                keyPassword props.getProperty('keyPassword')
+                enableV1Signing true; enableV2Signing true; enableV3Signing true
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            debuggable false
+            if (props.getProperty('storeFile')) signingConfig signingConfigs.release
+        }
+    }
+    sourceSets { main { assets.srcDirs = ["${rootDir}/../assets"] } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    packaging { jniLibs { useLegacyPackaging = false } }
+}
+
+gradle.taskGraph.whenReady { g ->
+    if (g.allTasks.any { it.name.toLowerCase().contains('release') } && !props.getProperty('storeFile'))
+        throw new GradleException('Release keystore is missing: refusing to build a release without it (no debug fallback).')
+}

@@ -1,0 +1,26 @@
+{
+  "name": "empire-of-nations",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Empire of Nations - offline turn-based grand strategy for Android (WebView shell). Test tools (Playwright) are optional: npm i -D playwright",
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "logo": "node scripts/make-logo.mjs && node scripts/make-icons.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "keystore": "node scripts/make-keystore.mjs ../Keystore",
+    "apk": "npm run bundle && node scripts/build-apk.mjs",
+    "screenshots": "node scripts/screenshots.mjs ../Screenshots",
+    "test:sim": "node tests/sim-test.mjs modern 120",
+    "test:ui": "node tests/flow-test.mjs && node tests/play-test.mjs && node tests/more-test.mjs && node tests/legacy-test.mjs"
+  },
+  "dependencies": {
+    "world-atlas": "^2.0.2",
+    "topojson-client": "^3.1.0",
+    "vazirmatn": "^33.0.3",
+    "d3-geo": "^3.1.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

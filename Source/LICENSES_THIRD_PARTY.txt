@@ -1,0 +1,8 @@
+Third-party material used (all redistributable):
+- Natural Earth country geometry (public domain), obtained through the npm package "world-atlas" (ISC licence).
+- topojson-client (ISC), d3-geo (ISC): used at build time only (data generation, logo).
+- Vazirmatn font (SIL Open Font License 1.1) - bundled in assets/www/fonts together with its licence text.
+- esbuild (MIT): build tool only.
+- Playwright (Apache-2.0): optional, used only for tests and screenshots.
+No assets, names, maps, code or art from other games were used. Flags are procedurally generated and are not real national flags.
+All sound is synthesised at run time with WebAudio (no audio files).
